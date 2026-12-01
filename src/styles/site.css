@@ -837,3 +837,26 @@ html.js .reveal.is-in {
     transform: none;
   }
 }
+
+/* 404 */
+.missing-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.missing {
+  flex: 1;
+  display: grid;
+  align-items: center;
+  padding-block: clamp(2.5rem, 7vw, 4.5rem);
+}
+
+.missing h1 {
+  max-width: 12ch;
+  font-size: clamp(2.6rem, 6vw, 4.4rem);
+}
+
+.missing .lede {
+  margin-bottom: 1.75rem;
+}
