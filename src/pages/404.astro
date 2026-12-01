@@ -1,0 +1,33 @@
+---
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout
+  title="Página no encontrada | Textil La Nona"
+  description="No encontramos esta página. Volvé al inicio de Textil La Nona para ver trapos de piso y recarga de urdido."
+  robots="noindex"
+  canonical={false}
+  skipHref="#contenido"
+>
+  <div class="missing-page">
+    <header class="site-head">
+      <div class="wrap site-head-inner">
+        <a class="brand" href="/">
+          <img src="/img/logo-mark.webp" alt="" width="420" height="287" />
+          <span class="brand-name">TEXTIL<br />LA NONA</span>
+        </a>
+      </div>
+    </header>
+
+    <main class="missing" id="contenido">
+      <div class="wrap">
+        <p class="eyebrow">Error 404</p>
+        <h1>No encontramos esta página</h1>
+        <p class="lede">
+          El enlace no existe o cambió. Volvé al inicio para ver los trapos de piso y la recarga de urdido.
+        </p>
+        <a class="btn btn-ink" href="/">Volver al inicio</a>
+      </div>
+    </main>
+  </div>
+</Layout>

@@ -1,12 +1,27 @@
 ---
 import "../styles/site.css";
 
+interface Props {
+  title?: string;
+  description?: string;
+  robots?: string;
+  canonical?: string | false;
+  skipHref?: string;
+}
+
 const site = "https://textillanona.com.ar";
-const title = "Textil La Nona | Trapos de piso y recarga de urdido en Misiones";
-const description =
-  "Textil La Nona fabrica trapos de piso de algodón y recarga carreteles de urdido (12/2 y 8/1, 70 cm y 100 cm) para empresas textiles. Fabricación nacional en Leandro N. Alem, Misiones.";
-const ogImage = `${site}/img/trapo.webp`;
-const canonical = `${site}/`;
+const defaultTitle = "Textil La Nona | Trapos de piso y recarga de urdido en Misiones";
+const defaultDescription =
+  "Textil La Nona fabrica trapos de piso de algodón y recarga carreteles de urdido (12/2 y 8/1, 70 y 100 cm). Fabricación nacional en Leandro N. Alem, Misiones.";
+const ogImage = `${site}/og.jpg`;
+
+const {
+  title = defaultTitle,
+  description = defaultDescription,
+  robots = "index, follow",
+  canonical = `${site}/`,
+  skipHref = "#inicio",
+} = Astro.props;
 ---
 
 <!doctype html>
@@ -21,17 +36,19 @@ const canonical = `${site}/`;
       content="trapos de piso, recarga de urdido, carreteles, textil, Misiones, Leandro N. Alem, algodón, Textil La Nona, urdido 12/2, urdido 8/1"
     />
     <meta name="author" content="Textil La Nona" />
-    <meta name="robots" content="index, follow" />
-    <link rel="canonical" href={canonical} />
-    <link rel="icon" type="image/webp" href="/img/logo-mark.webp" />
-    <link rel="apple-touch-icon" href="/img/logo-mark.webp" />
+    <meta name="robots" content={robots} />
+    {canonical && <link rel="canonical" href={canonical} />}
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
 
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="es_AR" />
-    <meta property="og:url" content={canonical} />
+    {canonical && <meta property="og:url" content={canonical} />}
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Trapos de piso de algodón de Textil La Nona" />
     <meta property="og:site_name" content="Textil La Nona" />
 
@@ -80,8 +97,7 @@ const canonical = `${site}/`;
             "longitude": -55.3236
           },
           "areaServed": { "@type": "AdministrativeArea", "name": "Misiones, Argentina" },
-          "description": description,
-          "sameAs": [],
+          "description": defaultDescription,
           "contactPoint": {
             "@type": "ContactPoint",
             "telephone": "+543754434100",
@@ -101,7 +117,7 @@ const canonical = `${site}/`;
     })} />
   </head>
   <body>
-    <a class="skip" href="#inicio">Saltar al contenido</a>
+    <a class="skip" href={skipHref}>Saltar al contenido</a>
     <svg class="visually-hidden" width="0" height="0" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
       <symbol id="wa" viewBox="0 0 24 24">
         <path
